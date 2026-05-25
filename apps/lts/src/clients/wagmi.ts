@@ -53,8 +53,9 @@ const gnosisSafeWallet = ({ chains }: { chains: Chain[] }): Wallet => ({
   }),
 });
 
-// Wallet Connect projectId https://cloud.walletconnect.com/app/project?uuid=aa89105e-0365-4b96-a7b2-c3cd7afacc5b
-const projectId = '702366804c7fa1aa184b4fb22e21c58c';
+const projectId =
+  process.env['NX_WALLET_CONNECT_PROJECT_ID'] ??
+  '3f4efb414b934af2cd6a6a764443e06e';
 
 const connectors = connectorsForWallets([
   {
