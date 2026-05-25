@@ -35,7 +35,8 @@ jobs:
           goerli: ${{ secrets.NX_THE_GRAPH_MV_GOERLI_URL }}
           alchemyMain: ${{ secrets.ALCHEMY_MAIN_API_KEY }}
           alchemyFallback: ${{ secrets.ALCHEMY_FALLBACK_API_KEY }}
-        run: NX_THE_GRAPH_MV_MAINNET_URL=$mainnet NX_THE_GRAPH_MV_GOERLI_URL=$goerli NX_ALCHEMY_MAIN_API_KEY=$alchemyMain NX_ALCHEMY_FALLBACK_API_KEY=$alchemyFallback yarn nx build mstable
+          walletConnectProjectId: ${{ secrets.WALLET_CONNECT_PROJECT_ID }}
+        run: NX_THE_GRAPH_MV_MAINNET_URL=$mainnet NX_THE_GRAPH_MV_GOERLI_URL=$goerli NX_ALCHEMY_MAIN_API_KEY=$alchemyMain NX_ALCHEMY_FALLBACK_API_KEY=$alchemyFallback NX_WALLET_CONNECT_PROJECT_ID=$walletConnectProjectId yarn nx build mstable
 
       - name: Copy Firebase mStable to Firebase
         run: cp firebase.mstable.json firebase.json
