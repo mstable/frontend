@@ -1,1 +1,0 @@
-export { useCoreUiKitInitialization } from './useCoreUiKitInitialization';

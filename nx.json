@@ -22,14 +22,6 @@
   },
   "targetDefaults": {
     "build": {
-      "inputs": [
-        {
-          "env": "NX_THE_GRAPH_MV_MAINNET_URL"
-        },
-        {
-          "env": "NX_THE_GRAPH_MV_GOERLI_URL"
-        }
-      ],
       "dependsOn": ["^build"]
     },
     "test": {
@@ -54,5 +46,5 @@
       }
     }
   },
-  "defaultProject": "mstable"
+  "defaultProject": "dhedge"
 }
