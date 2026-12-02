@@ -23,14 +23,13 @@ export default defineConfig({
   },
 
   define: {
-    'process.env': Object.entries(process.env).reduce(
-      (acc, [key, value]) => ({
-        ...acc,
-        ...((key.startsWith('NX') || ['NODE_ENV'].includes(key)) && {
-          [key]: value,
-        }),
-      }),
-      {},
+    // Named one by one: the build env also holds secrets, such as NX_CLOUD_ACCESS_TOKEN
+    'process.env': Object.fromEntries(
+      [
+        'NODE_ENV',
+        'NX_ALCHEMY_MAIN_API_KEY',
+        'NX_WALLET_CONNECT_PROJECT_ID',
+      ].map((key) => [key, process.env[key]]),
     ),
   },
 
