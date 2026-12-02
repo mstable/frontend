@@ -32,9 +32,8 @@ jobs:
       - name: Build
         env:
           alchemyMain: ${{ secrets.ALCHEMY_MAIN_API_KEY }}
-          alchemyFallback: ${{ secrets.ALCHEMY_FALLBACK_API_KEY }}
           walletConnectProjectId: ${{ secrets.WALLET_CONNECT_PROJECT_ID }}
-        run: NX_ALCHEMY_MAIN_API_KEY=$alchemyMain NX_ALCHEMY_FALLBACK_API_KEY=$alchemyFallback NX_WALLET_CONNECT_PROJECT_ID=$walletConnectProjectId yarn nx build dhedge
+        run: NX_ALCHEMY_MAIN_API_KEY=$alchemyMain NX_WALLET_CONNECT_PROJECT_ID=$walletConnectProjectId yarn nx build dhedge
 
       - name: Copy Firebase dHEDGE to Firebase
         run: cp firebase.dhedge.json firebase.json

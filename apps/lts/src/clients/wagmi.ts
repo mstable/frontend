@@ -1,7 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import '@rainbow-me/rainbowkit/styles.css';
 
-import { getAlchemyRpcProvider } from '@frontend/shared-utils';
+import {
+  getAlchemyRpcProvider,
+  getPublicRpcProvider,
+} from '@frontend/shared-utils';
 import { SafeConnector } from '@gnosis.pm/safe-apps-wagmi';
 import { connectorsForWallets } from '@rainbow-me/rainbowkit';
 import {
@@ -32,12 +35,11 @@ const POLLING_INTERVAL = 15_000;
 export const { chains, provider } = configureChains(
   [mainnet, polygon, optimismWithCustomIconUrl, arbitrum],
   [
+    // The key is a free-plan one, which errors once its month is used up
     getAlchemyRpcProvider({
       apiKey: process.env['NX_ALCHEMY_MAIN_API_KEY'],
     }) as any,
-    getAlchemyRpcProvider({
-      apiKey: process.env['NX_ALCHEMY_FALLBACK_API_KEY'],
-    }) as any,
+    getPublicRpcProvider() as any,
   ],
   { pollingInterval: POLLING_INTERVAL },
 );

@@ -13,6 +13,13 @@ export const ALCHEMY_RPC_URL_MAP: Record<number, string> = {
   [arbitrum.id]: `https://arb-mainnet.g.alchemy.com/v2`,
 } as const;
 
+const PUBLIC_RPC_URL_MAP: Record<number, string> = {
+  [mainnet.id]: 'https://ethereum-rpc.publicnode.com',
+  [optimism.id]: 'https://optimism-rpc.publicnode.com',
+  [polygon.id]: 'https://polygon.gateway.tenderly.co',
+  [arbitrum.id]: 'https://arbitrum-one-rpc.publicnode.com',
+} as const;
+
 export const getAlchemyRpcProvider = ({ apiKey }: { apiKey: string }) =>
   jsonRpcProvider({
     rpc: (chain) => {
@@ -21,5 +28,13 @@ export const getAlchemyRpcProvider = ({ apiKey }: { apiKey: string }) =>
       return {
         http: `${baseUrl}/${apiKey}`,
       };
+    },
+  });
+
+export const getPublicRpcProvider = () =>
+  jsonRpcProvider({
+    rpc: (chain) => {
+      const http = PUBLIC_RPC_URL_MAP[chain.id];
+      return http ? { http } : null;
     },
   });
